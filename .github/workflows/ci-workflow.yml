@@ -32,7 +32,7 @@ jobs:
       run: bin/${{ matrix.config }}/premake5 docs-check
     - name: Upload Artifacts
       if: matrix.config == 'release' && matrix.depsrc == 'contrib' && matrix.cc == 'gcc'
-      uses: actions/upload-artifact@v6
+      uses: actions/upload-artifact@v7
       with:
         name: premake-linux-${{ matrix.platform }}
         path: bin/${{ matrix.config }}/
@@ -54,7 +54,7 @@ jobs:
       run: bin/${{ matrix.config }}/premake5 docs-check
     - name: Upload Artifacts
       if: matrix.config == 'release'
-      uses: actions/upload-artifact@v6
+      uses: actions/upload-artifact@v7
       with:
         name: premake-macosx-${{ matrix.platform }}
         path: bin/${{ matrix.config }}/
@@ -84,7 +84,7 @@ jobs:
       shell: cmd
     - name: Upload Artifacts
       if: matrix.config == 'release' && matrix.cc == 'msc'
-      uses: actions/upload-artifact@v6
+      uses: actions/upload-artifact@v7
       with:
         name: premake-windows-${{ matrix.platform }}
         path: bin\${{ matrix.config }}\
@@ -134,7 +134,7 @@ jobs:
       run: bin/${{ matrix.config }}/premake5.exe docs-check
     - name: Upload Artifacts
       if: matrix.config == 'release' && matrix.depsrc == 'contrib' && matrix.cc == 'gcc'
-      uses: actions/upload-artifact@v6
+      uses: actions/upload-artifact@v7
       with:
         name: premake-${{ matrix.msystem }}-${{ matrix.platform }}
         path: bin\${{ matrix.config }}\
@@ -159,7 +159,7 @@ jobs:
       run: bin/${{ matrix.config }}/premake5 docs-check
     - name: Upload Artifacts
       if: matrix.config == 'release'
-      uses: actions/upload-artifact@v6
+      uses: actions/upload-artifact@v7
       with:
         name: premake-cosmopolitan-universal
         path: bin/${{ matrix.config }}/premake5
@@ -178,7 +178,7 @@ jobs:
     - name: Checkout
       uses: actions/checkout@v6
     - name: Start FreeBSD VM
-      uses: vmactions/freebsd-vm@v1.3.7
+      uses: vmactions/freebsd-vm@v1.4.2
       with:
         usesh: true
         sync: sshfs
@@ -198,7 +198,7 @@ jobs:
         bin/${{ matrix.config }}/premake5 docs-check
     - name: Upload Artifacts
       if: matrix.config == 'release' && matrix.cc == 'clang'
-      uses: actions/upload-artifact@v6
+      uses: actions/upload-artifact@v7
       with:
         name: premake-freebsd-${{ matrix.platform }}
         path: bin/${{ matrix.config }}/
@@ -217,7 +217,7 @@ jobs:
     - name: Checkout
       uses: actions/checkout@v6
     - name: Start OpenBSD VM
-      uses: vmactions/openbsd-vm@v1.3.1
+      uses: vmactions/openbsd-vm@v1.3.6
       with:
         usesh: true
         sync: sshfs
@@ -237,7 +237,7 @@ jobs:
         bin/${{ matrix.config }}/premake5 docs-check
     - name: Upload Artifacts
       if: matrix.config == 'release' && matrix.cc == 'clang'
-      uses: actions/upload-artifact@v6
+      uses: actions/upload-artifact@v7
       with:
         name: premake-openbsd-${{ matrix.platform }}
         path: bin/${{ matrix.config }}/
@@ -256,7 +256,7 @@ jobs:
     - name: Checkout
       uses: actions/checkout@v6
     - name: Build on NetBSD VM
-      uses: vmactions/netbsd-vm@v1.3.1
+      uses: vmactions/netbsd-vm@v1.3.6
       with:
         usesh: true
         prepare: |
@@ -270,7 +270,7 @@ jobs:
           bin/${{ matrix.config }}/premake5 docs-check
     - name: Upload Artifacts
       if: matrix.config == 'release'
-      uses: actions/upload-artifact@v6
+      uses: actions/upload-artifact@v7
       with:
         name: premake-netbsd-${{ matrix.platform }}
         path: bin/${{ matrix.config }}/
@@ -289,7 +289,7 @@ jobs:
     - name: Checkout
       uses: actions/checkout@v6
     - name: Build on DragonflyBSD VM
-      uses: vmactions/dragonflybsd-vm@v1.2.1
+      uses: vmactions/dragonflybsd-vm@v1.2.6
       with:
         usesh: true
         prepare: |
@@ -301,7 +301,7 @@ jobs:
           bin/${{ matrix.config }}/premake5 docs-check
     - name: Upload Artifacts
       if: matrix.config == 'release' && matrix.cc == 'gcc'
-      uses: actions/upload-artifact@v6
+      uses: actions/upload-artifact@v7
       with:
         name: premake-dragonflybsd-${{ matrix.platform }}
         path: bin/${{ matrix.config }}/
@@ -320,7 +320,7 @@ jobs:
     - name: Checkout
       uses: actions/checkout@v6
     - name: Build on Solaris VM
-      uses: vmactions/solaris-vm@v1.2.6
+      uses: vmactions/solaris-vm@v1.3.1
       with:
         usesh: true
         cpu: 4
@@ -333,7 +333,7 @@ jobs:
           bin/${{ matrix.config }}/premake5 docs-check
     - name: Upload Artifacts
       if: matrix.config == 'release' && matrix.cc == 'gcc'
-      uses: actions/upload-artifact@v6
+      uses: actions/upload-artifact@v7
       with:
         name: premake-solaris-${{ matrix.platform }}
         path: bin/${{ matrix.config }}/
@@ -352,7 +352,7 @@ jobs:
     - name: Checkout
       uses: actions/checkout@v6
     - name: Build on OmniOS VM
-      uses: vmactions/omnios-vm@v1.2.1
+      uses: vmactions/omnios-vm@v1.2.6
       with:
         usesh: true
         prepare: |
@@ -364,7 +364,7 @@ jobs:
           bin/${{ matrix.config }}/premake5 docs-check
     - name: Upload Artifacts
       if: matrix.config == 'release' && matrix.cc == 'gcc'
-      uses: actions/upload-artifact@v6
+      uses: actions/upload-artifact@v7
       with:
         name: premake-omnios-${{ matrix.platform }}
         path: bin/${{ matrix.config }}/
